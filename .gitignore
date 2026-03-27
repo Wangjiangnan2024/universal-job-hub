@@ -1,0 +1,9 @@
+﻿# Ignore local editor and OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Ignore local exported artifacts
+exports/
+*.log
+*.tmp

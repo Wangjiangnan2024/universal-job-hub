@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Job Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Universal Job Hub</p>
+          <h1>面向所有人的智能求职知识库助手</h1>
+          <p class="muted">支持知识库导入导出、AI 分析、简历导出和招聘网站搜索跳转。</p>
+        </div>
+        <nav class="nav-stack">
+          <button class="nav-button active" data-page-target="home" type="button">首页</button>
+          <button class="nav-button" data-page-target="knowledge" type="button">知识库</button>
+          <button class="nav-button" data-page-target="tailor" type="button">JD 定制</button>
+          <button class="nav-button" data-page-target="outputs" type="button">输出台</button>
+        </nav>
+        <div class="sidebar-card">
+          <span class="small-label">快速开始</span>
+          <button class="mini-action" data-page-target="knowledge" type="button">导入或编辑知识库</button>
+          <button class="mini-action" data-page-target="tailor" type="button">粘贴 JD 开始分析</button>
+          <button class="mini-action" data-page-target="outputs" type="button">导出简历草稿</button>
+        </div>
+      </aside>
+      <main class="content-shell">
+        <section class="page-view active" data-page="home">
+          <header class="hero" id="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">Home</p>
+              <h2>把每个人的经历，整理成一个可以长期复用的求职系统</h2>
+              <p class="hero-text">这个版本适合公开放到 GitHub。任何人都可以导入自己的知识库，连接 AI，分析岗位 JD，生成简历和打招呼话术。</p>
+              <div class="hero-actions">
+                <button class="button primary" data-page-target="knowledge" type="button">进入知识库</button>
+                <button class="button secondary" data-page-target="tailor" type="button">开始定制</button>
+              </div>
+            </div>
+            <div class="hero-motion">
+              <div class="orbit-card orbit-a"></div>
+              <div class="orbit-card orbit-b"></div>
+              <div class="orbit-card orbit-c"></div>
+              <div class="hero-core">
+                <span class="small-label">当前模式</span>
+                <strong id="hero-status">Static + AI</strong>
+              </div>
+            </div>
+          </header>
+          <section class="stats-grid">
+            <article class="stat-card"><span class="small-label">知识卡片</span><strong id="entry-count">0</strong></article>
+            <article class="stat-card"><span class="small-label">导入状态</span><strong id="import-status">默认示例</strong></article>
+            <article class="stat-card"><span class="small-label">API 状态</span><strong id="api-status">未配置</strong></article>
+          </section>
+          <section class="nested-grid">
+            <article class="panel-card">
+              <div class="section-head"><div><p class="section-kicker">Capability</p><h3>核心能力</h3></div></div>
+              <div class="step-list">
+                <div class="step-item"><span>01</span><p>导入自己的知识库 JSON 或补充文本。</p></div>
+                <div class="step-item"><span>02</span><p>配置 API 或直接使用规则分析。</p></div>
+                <div class="step-item"><span>03</span><p>生成简历草稿并跳转招聘网站继续搜索。</p></div>
+              </div>
+            </article>
+            <article class="panel-card">
+              <div class="section-head"><div><p class="section-kicker">Preview</p><h3>当前摘要</h3></div></div>
+              <p id="summary-text" class="muted"></p>
+              <div id="skill-tags" class="tag-wrap"></div>
+            </article>
+          </section>
+        </section>
+        <section class="page-view" data-page="knowledge">
+          <div class="page-header"><div><p class="section-kicker">Knowledge Base</p><h2>通用知识库管理</h2></div><div class="header-actions"><button id="save-knowledge" class="button primary" type="button">保存知识库</button><button id="reset-knowledge" class="button ghost" type="button">恢复默认</button></div></div>
+          <div class="nested-grid wide">
+            <article class="panel-card">
+              <h3>导入与导出</h3>
+              <label for="import-json">导入 JSON 知识库</label><input id="import-json" type="file" accept=".json" />
+              <label for="import-notes">导入补充文本</label><input id="import-notes" type="file" accept=".txt,.md,.json" multiple />
+              <div class="sub-actions"><button id="export-json" class="mini-button" type="button">导出 JSON</button><button id="export-resume" class="mini-button" type="button">导出简历</button></div>
+            </article>
+            <article class="panel-card">
+              <h3>基础信息</h3>
+              <label for="name-input">姓名</label><input id="name-input" type="text" />
+              <label for="headline-input">求职标题</label><input id="headline-input" type="text" />
+              <label for="education-input">教育信息</label><input id="education-input" type="text" />
+              <label for="city-input">目标城市</label><input id="city-input" type="text" />
+              <label for="summary-input">个人简介</label><textarea id="summary-input" rows="6"></textarea>
+            </article>
+            <article class="panel-card">
+              <h3>技能与自由笔记</h3>
+              <label for="skills-input">技能关键词</label><textarea id="skills-input" rows="5"></textarea>
+              <label for="notes-input">自由笔记</label><textarea id="notes-input" rows="8" placeholder="可粘贴自我介绍、项目摘要、经历草稿。"></textarea>
+            </article>
+            <article class="panel-card api-card">
+              <div class="section-head"><h3>API 配置</h3><span id="api-badge" class="status-pill">未配置</span></div>
+              <label for="api-base-url">Base URL</label><input id="api-base-url" type="text" placeholder="例如：https://api.openai.com/v1" />
+              <label for="api-key">API Key</label><input id="api-key" type="password" placeholder="sk-..." />
+              <label for="api-model">Model</label><input id="api-model" type="text" placeholder="例如：gpt-4.1-mini / gpt-5-mini" />
+              <label for="api-system-prompt">系统提示词</label><textarea id="api-system-prompt" rows="6"></textarea>
+              <div class="sub-actions"><button id="save-api" class="mini-button" type="button">保存配置</button></div>
+            </article>
+            <article class="panel-card nested-card"><div class="section-head"><h3>项目经历</h3><button class="mini-button" data-add="project" type="button">新增项目</button></div><div id="project-list" class="stack-list"></div></article>
+            <article class="panel-card nested-card"><div class="section-head"><h3>实习经历</h3><button class="mini-button" data-add="internship" type="button">新增经历</button></div><div id="internship-list" class="stack-list"></div></article>
+            <article class="panel-card nested-card full-span"><div class="section-head"><h3>获奖与证书</h3><button class="mini-button" data-add="award" type="button">新增条目</button></div><div id="award-list" class="stack-list"></div></article>
+          </div>
+        </section>
+        <section class="page-view" data-page="tailor">
+          <div class="page-header"><div><p class="section-kicker">Tailor Studio</p><h2>JD 分析与定制台</h2></div></div>
+          <div class="nested-grid wide">
+            <article class="panel-card">
+              <h3>投递信息</h3>
+              <label for="company-input">公司名称</label><input id="company-input" type="text" />
+              <label for="job-title-input">岗位名称</label><input id="job-title-input" type="text" />
+              <label for="recruiter-input">招聘者称呼</label><input id="recruiter-input" type="text" value="您好" />
+              <label for="tone-select">沟通风格</label><select id="tone-select"><option value="professional">正式稳妥</option><option value="friendly">亲和自然</option><option value="direct">简洁直接</option></select>
+            </article>
+            <article class="panel-card full-span">
+              <div class="section-head"><h3>岗位 JD</h3><div class="header-actions"><button id="analyze-rule" class="button primary" type="button">规则分析</button><button id="analyze-ai" class="button secondary" type="button">AI 分析</button><button id="fill-demo-jd" class="button ghost" type="button">填充示例 JD</button></div></div>
+              <textarea id="jd-input" rows="12" placeholder="粘贴岗位职责、任职要求、技能要求等。"></textarea>
+            </article>
+            <article class="panel-card"><div class="section-head"><h3>分析结果</h3></div><div class="result-block"><span class="result-label">岗位方向</span><p id="role-fit">等待分析</p></div><div class="result-block"><span class="result-label">关键词</span><div id="keyword-tags" class="tag-wrap"></div></div><div class="result-block"><span class="result-label">推荐经历</span><ul id="match-list" class="match-list"></ul></div></article>
+            <article class="panel-card"><div class="section-head"><h3>职位搜索跳转</h3></div><p class="muted">点击下方按钮跳转到主流招聘平台搜索页。</p><div id="job-links" class="tag-wrap"></div></article>
+          </div>
+        </section>
+        <section class="page-view" data-page="outputs">
+          <div class="page-header"><div><p class="section-kicker">Outputs</p><h2>生成结果</h2></div></div>
+          <div class="nested-grid">
+            <article class="panel-card"><div class="section-head"><h3>简历表述</h3><button data-copy="resume-output" class="mini-button" type="button">复制</button></div><textarea id="resume-output" rows="18" readonly></textarea></article>
+            <article class="panel-card"><div class="section-head"><h3>招呼话术</h3><button data-copy="greeting-output" class="mini-button" type="button">复制</button></div><textarea id="greeting-output" rows="18" readonly></textarea></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
